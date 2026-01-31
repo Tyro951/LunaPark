@@ -1,0 +1,366 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #050505;
+  --neon-green: #5ef980;
+  --lunawave-blue: #22d3ee;
+  --lunawave-purple: #c084fc;
+  --card-bg: #0a0a0a;
+}
+
+@font-face {
+  font-family: 'OnePiece';
+  src: url('/fonts/PiecesEight.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  color: white;
+  overflow-x: hidden;
+  font-family: 'OnePiece', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+.neon-text {
+  color: #e0f7ff !important;
+  animation: neon-pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes neon-pulse {
+  from {
+    text-shadow:
+      1px 1px 0 #000,
+      -1px -1px 0 #000,
+      1px -1px 0 #000,
+      -1px 1px 0 #000,
+      0 0 5px var(--lunawave-blue),
+      0 0 10px var(--lunawave-blue),
+      0 0 15px var(--lunawave-blue);
+  }
+  to {
+    text-shadow:
+      1px 1px 0 #000,
+      -1px -1px 0 #000,
+      1px -1px 0 #000,
+      -1px 1px 0 #000,
+      0 0 10px var(--lunawave-blue),
+      0 0 20px var(--lunawave-blue),
+      0 0 30px var(--lunawave-blue),
+      0 0 40px var(--lunawave-blue);
+  }
+}
+
+.greeneon-text {
+  color: #5ef980 !important;
+  animation: neongreen-pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes neongreen-pulse {
+  from {
+    text-shadow:
+      1px 1px 0 #000,
+      -1px -1px 0 #000,
+      1px -1px 0 #000,
+      -1px 1px 0 #000,
+      0 0 5px var(--neon-green),
+      0 0 10px var(--neon-green),
+      0 0 15px var(--neon-green);
+  }
+  to {
+    text-shadow:
+      1px 1px 0 #000,
+      -1px -1px 0 #000,
+      1px -1px 0 #000,
+      -1px 1px 0 #000,
+      0 0 10px var(--neon-green),
+      0 0 20px var(--neon-green),
+      0 0 30px var(--neon-green),
+      0 0 40px var(--neon-green);
+  }
+}
+
+.neon-purple {
+  color: #f0e6ff !important; 
+  animation: neon-pupurple 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes neon-pupurple {
+  from {
+    text-shadow:
+      1px 1px 0 #000, 
+      -1px -1px 0 #000,
+      1px -1px 0 #000,
+      -1px 1px 0 #000,
+      0 0 5px var(--lunawave-purple),
+      0 0 10px var(--lunawave-purple),
+      0 0 15px var(--lunawave-purple);
+  }
+  to {
+    text-shadow:
+      1px 1px 0 #000, 
+      -1px -1px 0 #000,
+      1px -1px 0 #000,
+      -1px 1px 0 #000,
+      0 0 10px var(--lunawave-purple),
+      0 0 20px var(--lunawave-purple),
+      0 0 30px var(--lunawave-purple),
+      0 0 40px var(--lunawave-purple);
+  }
+}
+
+.shadow-neon {
+  box-shadow: 0 0 5px var(--lunawave-blue), 0 0 10px var(--lunawave-blue), 0 0 15px var(--lunawave-blue);
+}
+
+.shadow-neon-light {
+  box-shadow: 0 0 3px var(--lunawave-blue), 0 0 6px var(--lunawave-blue);
+}
+
+@keyframes moonSequence {
+  0% { opacity: 0; transform: scale(0.8) translateY(20px); filter: blur(5px); }
+  20% { opacity: 0.8; transform: scale(1) translateY(0); filter: blur(0); } /* Apparition rapide */
+  80% { opacity: 0.8; transform: scale(1.05) translateY(0); filter: blur(0); } /* Reste visible */
+  100% { opacity: 0; transform: scale(1.1) translateY(-20px); filter: blur(5px); } /* Disparaît vers le haut */
+}
+
+/* Animation pour la dernière lune (apparaît et reste) */
+@keyframes moonFinalAppear {
+  0% { opacity: 0; transform: scale(0.9); filter: blur(10px); }
+  100% { opacity: 1; transform: scale(1.2); filter: blur(0); }
+}
+
+header h1, header p, header span {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.blur-background {
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeOut 1s forwards 9.5s;
+}
+
+.intro-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  text-align: center;
+  font-size: clamp(1.2rem, 5vw, 2.2rem);
+  font-weight: 900;
+  opacity: 0;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+
+.btnreserve {
+  /* Forme arrondie */
+  border-radius: 25px;
+  padding: 15px 30px;
+  
+  /* Style du texte */
+  font-family: 'OnePiece', sans-serif; /* Police de caractères */
+  font-size: 18px; /* Taille du texte */
+  font-weight: bold; /* Texte en gras */
+  color: #ffffff; /* Couleur du texte (blanc) */
+  text-transform: uppercase; /* Met le texte en majuscules */
+  letter-spacing: 1px; /* Espacement entre les lettres */
+
+  /* Couleurs et autres styles du bouton */
+  background-color: #007bff; /* Couleur de fond (bleu) */
+  border: none; /* Pas de bordure */
+  cursor: pointer; /* Change le curseur au survol */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombre portée douce */
+  transition: background-color 0.3s ease; /* Transition douce pour le survol */
+}
+
+.btnreserve:hover {
+  background-color: #0056b3; /* Change la couleur de fond au survol */
+}
+
+.text-cyan-neon {
+  color: #22d3ee;
+  text-shadow: 0 0 20px rgba(34, 211, 238, 0.8);
+}
+
+.text-purple-neon {
+  color: #c084fc;
+  text-shadow: 0 0 20px rgba(192, 132, 252, 0.8);
+}
+
+.intro-text:nth-child(1) { animation: textShow 3s forwards 0.5s; }
+.intro-text:nth-child(2) { animation: textShow 3s forwards 3.5s; }
+.intro-text:nth-child(3) { animation: textShow 3s forwards 6.5s; }
+
+@keyframes textShow {
+  0% { opacity: 0; transform: translate(-50%, -40%) scale(0.9); filter: blur(10px); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0px); }
+  80% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0px); }
+  100% { opacity: 0; transform: translate(-50%, -60%) scale(1.1); filter: blur(10px); }
+}
+
+@keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+/* --- Carte Style "Hexa Grid" Corrigée --- */
+.event-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  border-radius: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.section-kicker {
+  color: var(--lunawave-blue) !important;
+}
+
+.event-card:hover {
+  border-color: var(--lunawave-purple);
+  box-shadow: 0 10px 40px rgba(192, 132, 252, 0.2);
+  transform: translateY(-8px);
+}
+
+
+.card-image-wrapper {
+  padding: 0;
+}
+
+.card-image-inner {
+  border-radius: 0;
+  height: 240px;
+  width: 100%;
+}
+
+
+.card-body {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.card-description {
+  color: #888888;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+
+.btn-details {
+  background: linear-gradient(135deg, var(--lunawave-blue) 0%, var(--lunawave-purple) 100%);
+  color: #ffffff !important;
+  font-weight: 600;
+  font-family: 'OnePiece', sans-serif;
+  letter-spacing: 0.1em;
+  padding: 1rem 2rem; 
+  border-radius: 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(34, 211, 238, 0.4);
+  width: fit-content; 
+  min-width: 200px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+}
+
+.btn-details:hover {
+  box-shadow: 0 8px 30px rgba(192, 132, 252, 0.6);
+  transform: scale(1.02);
+  filter: brightness(1.1);
+}
+
+/* --- Bulles --- */
+.bubble {
+  position: fixed;
+  bottom: -50px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.05), rgba(34, 211, 238, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: floatUp infinite linear;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.4; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+@keyframes slide-up-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(5px);
+  }
+  30%, 70% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+    filter: blur(5px);
+  }
+}
+
+@keyframes fade-in-left {
+  0% { opacity: 0; transform: translateX(-30px); filter: blur(5px); }
+  30% { opacity: 1; transform: translateX(0); filter: blur(0); }
+  70% { opacity: 1; transform: translateX(0); filter: blur(0); }
+  100% { opacity: 0; transform: translateX(30px); filter: blur(5px); }
+}
+
+@supports (animation-timeline: view()) {
+}
+
+[style*="viewTimelineName"] { view-timeline-axis: inline !important; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+.stroke-text {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.6);
+  color: transparent;
+  paint-order: stroke fill;
+}
+
+.text-cyan-neon {
+  text-shadow: 0 0 15px rgba(34, 211, 238, 0.5), 0 0 30px rgba(34, 211, 238, 0.2);
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.select-none {
+  user-select: none;
+  -webkit-user-drag: none;
+}
